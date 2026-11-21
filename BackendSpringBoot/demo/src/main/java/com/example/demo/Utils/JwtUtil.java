@@ -16,7 +16,7 @@ public class JwtUtil {
     @Value("${app.jwt.secret}")
     private String privateKey;
 
-    @Value("${app.jwt.exparation-time}")
+    @Value("${app.jwt.expiration-time}")
     private Long keyLifeTime;
 
     //Tạo key hmac

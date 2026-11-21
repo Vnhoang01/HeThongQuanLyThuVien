@@ -17,6 +17,11 @@ import org.springframework.http.HttpMethod;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+
+import java.nio.file.Path;
 
 import java.util.List;
 
@@ -24,9 +29,31 @@ import com.example.demo.Utils.JwtAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
-public class SecureConfig {
+public class SecureConfig implements WebMvcConfigurer {
+
     @Autowired
     private JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    // Thư mục lưu ảnh lấy từ application.properties
+    @Value("${app.upload.dir:./uploads}")
+    private String uploadDir;
+
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+
+        String location = Path.of(uploadDir)
+                .toAbsolutePath()
+                .normalize()
+                .toUri()
+                .toString();
+
+        if (!location.endsWith("/")) {
+            location += "/";
+        }
+
+        registry.addResourceHandler("/uploads/**")
+                .addResourceLocations(location);
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -37,7 +64,8 @@ public class SecureConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("*"));
+        configuration.setAllowedOrigins(
+                List.of("http://localhost:3000"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
 
@@ -55,6 +83,15 @@ public class SecureConfig {
                 .authorizeHttpRequests(auth ->
                 // Nhóm cho phép không cần đăng nhập: chỉ đăng ký/đăng nhập
                 auth.requestMatchers("/auth/**").permitAll()
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/uploads/**")
+                        .permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.HEAD,
+                                "/uploads/**")
+                        .permitAll()
 
                         // Nhóm chỉ ADMIN: quản lý tài khoản admin, sách, thể loại, tác giả, nhà xuất
                         // bản

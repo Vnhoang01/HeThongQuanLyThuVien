@@ -2,8 +2,11 @@ package com.example.demo.Controller;
 
 import com.example.demo.entities.Book;
 import com.example.demo.Services.BookService;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -28,20 +31,33 @@ public class BookController {
         return bookService.getBookById(Id);
     }
 
-    // Phương thức để thêm dữ liệu
-    @PostMapping("/create")
-    public String createBook(@RequestBody Book book) {
-        bookService.createBook(book);
+    // Thêm sách và ảnh
+    @PostMapping(value = "/create", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public String createBook(
+            @RequestPart("book") Book book,
+            @RequestPart(value = "image", required = false) MultipartFile image) {
+
+        bookService.createBook(book, image);
+
         return "Thêm thành công";
     }
 
-    // Phương thức để sửa dữ liệu
-    @PutMapping("/{Id}")
+    // Sửa sách và ảnh
+    @PutMapping(value = "/{Id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public String updateBook(
             @PathVariable Long Id,
-            @RequestBody Book book) {
 
-        bookService.updateBook(Id, book);
+            @RequestPart("book") Book book,
+
+            @RequestPart(value = "image", required = false) MultipartFile image,
+
+            @RequestParam(value = "removeImage", defaultValue = "false") boolean removeImage) {
+
+        bookService.updateBook(
+                Id,
+                book,
+                image,
+                removeImage);
 
         return "Sửa thành công";
     }

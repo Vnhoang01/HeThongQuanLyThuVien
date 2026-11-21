@@ -28,22 +28,27 @@ public class Book {
     @Column(columnDefinition = "TEXT")
     private String Description;
 
+    // Đường dẫn ảnh bìa sách
+    @Column(name = "image_path", length = 500)
+    private String imagePath;
+
     // Nhiều Book thuộc 1 Category
-    // EAGER: để JSON trả về đầy đủ thông tin thể loại (không có HibernateLazyInitializer)
+    // EAGER: để JSON trả về đầy đủ thông tin thể loại (không có
+    // HibernateLazyInitializer)
     @ManyToOne(fetch = FetchType.EAGER)
-    //Cột FK
+    // Cột FK
     @JoinColumn(name = "category_id")
     private Category category;
 
     // Nhiều Book thuộc 1 Author
     @ManyToOne(fetch = FetchType.EAGER)
-    //Cột FK
+    // Cột FK
     @JoinColumn(name = "author_id")
     private Author author;
 
     // Nhiều Book thuộc 1 Publisher
     @ManyToOne(fetch = FetchType.EAGER)
-    //Cột FK
+    // Cột FK
     @JoinColumn(name = "publisher_id")
     private Publisher publisher;
 
@@ -101,6 +106,14 @@ public class Book {
 
     public void setDescription(String description) {
         Description = description;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 
     public Category getCategory() {
