@@ -1,16 +1,16 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 
-import { Navbar, Button, Offcanvas, Container } from 'react-bootstrap';
+import { Navbar, Button, Offcanvas, Container } from "react-bootstrap";
 
-import SidebarContent from './Sidebar';
+import SidebarContent from "./Sidebar";
 
-import { getEmail, getRole, clearAuth } from '../Utils/auth';
+import { getEmail, getRole, clearAuth } from "../Utils/auth";
 
 //Nhãn hiển thị cho từng role
 const ROLE_LABELS = {
-  ADMIN: 'Quản trị viên',
-  LIBRARIAN: 'Thủ thư'
+  ADMIN: "Quản trị viên",
+  LIBRARIAN: "Thủ thư",
 };
 
 //Chiều rộng cột menu khi hiển thị đầy đủ (cùng với .system-sidebar trong App.css)
@@ -23,13 +23,13 @@ const COLLAPSED_WIDTH = 0;
 const ANIM_DURATION = 320;
 
 //Hàm tăng tốc / giảm tốc, giúp chuyển động mượt hơn
-const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeInOutCubic = (t) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 //Nội dung cột menu, dùng chung cho màn hình lớn và màn hình nhỏ
 
 //Layout chung cho mọi trang bên trong hệ thống: cột menu trái + navbar + nội dung
 function SystemLayout() {
-
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -45,8 +45,8 @@ function SystemLayout() {
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 992);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const sidebarRef = useRef(null);
@@ -74,7 +74,7 @@ function SystemLayout() {
 
     //Trong lúc thu/giãn menu thì không cho bấm nhầm vào menu
     if (content) {
-      content.style.pointerEvents = 'none';
+      content.style.pointerEvents = "none";
     }
 
     const step = (now) => {
@@ -96,11 +96,11 @@ function SystemLayout() {
         frameRef.current = requestAnimationFrame(step);
       } else {
         if (nav) {
-          nav.style.opacity = '1';
+          nav.style.opacity = "1";
         }
 
         if (content) {
-          content.style.pointerEvents = 'auto';
+          content.style.pointerEvents = "auto";
         }
 
         frameRef.current = 0;
@@ -116,8 +116,9 @@ function SystemLayout() {
 
     if (sidebar) {
       //Màn hình nhỏ thì menu dùng offcanvas, cột cố định được ẩn bằng CSS
-      const width = isMobile || showMenuRef.current ? SIDEBAR_WIDTH : COLLAPSED_WIDTH;
-      sidebar.style.width = width + 'px';
+      const width =
+        isMobile || showMenuRef.current ? SIDEBAR_WIDTH : COLLAPSED_WIDTH;
+      sidebar.style.width = width + "px";
     }
   }, [isMobile]);
 
@@ -137,7 +138,7 @@ function SystemLayout() {
   //Đăng xuất: xóa token và quay về trang đăng nhập
   const handleLogout = () => {
     clearAuth();
-    navigate('/login');
+    navigate("/login");
   };
 
   //Sau khi chọn 1 danh mục thì đóng menu (áp dụng cho màn hình nhỏ)
@@ -149,7 +150,6 @@ function SystemLayout() {
 
   return (
     <div className="d-flex min-vh-100">
-
       {/* Cột menu cố định bên trái, dùng cho màn hình lớn */}
       <aside ref={sidebarRef} className="system-sidebar">
         <SidebarContent
@@ -167,28 +167,27 @@ function SystemLayout() {
         placement="start"
         className="system-sidebar-mobile"
       >
-
         <Offcanvas.Header closeButton>
-          <Offcanvas.Title className="fw-bold">📚 Quản lý Thư viện</Offcanvas.Title>
+          <Offcanvas.Title className="fw-bold">
+            📚 Quản lý Thư viện
+          </Offcanvas.Title>
         </Offcanvas.Header>
 
         <Offcanvas.Body className="p-0">
           <SidebarContent location={location} onNavigate={handleNavigate} />
         </Offcanvas.Body>
-
       </Offcanvas>
 
       {/* Nội dung bên phải: navbar + trang con */}
       <div className="flex-grow-1 d-flex flex-column">
-
         <Navbar bg="dark" variant="dark" className="system-navbar">
           {/* Nút ☰ ẩn/hiện cột menu, luôn dùng biểu tượng ☰ */}
           <Button
             variant="primary"
             size="sm"
             className="me-2"
-            title={showMenu ? 'Ẩn menu' : 'Hiện menu'}
-            aria-label={showMenu ? 'Ẩn menu' : 'Hiện menu'}
+            title={showMenu ? "Ẩn menu" : "Hiện menu"}
+            aria-label={showMenu ? "Ẩn menu" : "Hiện menu"}
             onClick={handleToggleMenu}
           >
             ☰
@@ -200,7 +199,7 @@ function SystemLayout() {
 
           <div className="ms-auto d-flex align-items-center gap-3">
             <span className="text-light small">
-              👤 {getEmail() || 'Admin'} ({ROLE_LABELS[getRole()] || getRole()})
+              👤 {getEmail() || "Admin"} ({ROLE_LABELS[getRole()] || getRole()})
             </span>
             <Button variant="outline-light" size="sm" onClick={handleLogout}>
               Đăng xuất
@@ -211,12 +210,9 @@ function SystemLayout() {
         <Container fluid className="flex-grow-1 py-3">
           <Outlet />
         </Container>
-
       </div>
-
     </div>
   );
 }
 
 export default SystemLayout;
-

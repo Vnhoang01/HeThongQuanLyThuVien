@@ -1,0 +1,17 @@
+# Chuẩn hóa line ending về LF cho tất cả file text
+* text=auto eol=lf
+
+# Các file đặc biệt giữ nguyên CRLF (nếu cần)
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+*.ps1           text eol=crlf
+
+# File binary không xử lý
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
