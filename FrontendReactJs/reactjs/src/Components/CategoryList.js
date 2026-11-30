@@ -93,7 +93,7 @@ const CategoryList = () => {
               <thead>
                 <tr>
                   <th className="stt-cell">STT</th>
-                  <th>Mã</th>
+                  <th className="d-none">Mã</th>
                   <th>Tên</th>
                   <th>Mô tả</th>
                   <th>Thao tác</th>
@@ -104,7 +104,7 @@ const CategoryList = () => {
                 {categories.map((category, index) => (
                   <tr key={category.Id}>
                     <td className="stt-cell">{index + 1}</td>
-                    <td>
+                    <td className="d-none">
                       <span className="id-badge">{category.Id}</span>
                     </td>
                     <td className="cell-strong">

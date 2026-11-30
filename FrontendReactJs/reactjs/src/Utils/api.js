@@ -21,11 +21,11 @@ export const apiFetch = async (url, options = {}) => {
   }
 
   if (!response.ok) {
-    //Lấy message từ server, không có thì dùng thông báo mặc định
+    // Lấy thông báo lỗi từ Backend
     const message =
-      data && data.message
-        ? data.message
-        : typeof data === "string" && data
+      data && typeof data === "object"
+        ? data.message || data.detail || data.error || "Đã xảy ra lỗi"
+        : typeof data === "string" && data.trim()
           ? data
           : "Đã xảy ra lỗi";
 

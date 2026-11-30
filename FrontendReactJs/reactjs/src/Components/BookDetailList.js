@@ -4,8 +4,13 @@ import { authHeaders } from "../Utils/auth";
 import { apiFetch } from "../Utils/api";
 import { toVietnamese } from "../Utils/format";
 
+const API_BASE_URL = "http://localhost:8080";
+
 const BookDetailList = () => {
   const navigate = useNavigate();
+
+  // Thông tin cuốn sách đang xem
+  const [book, setBook] = useState(null);
 
   // Lấy ID sách từ URL
   const { bookId } = useParams();
@@ -18,7 +23,7 @@ const BookDetailList = () => {
 
   // Gọi API lấy danh sách bản ghi thuộc sách được chọn
   useEffect(() => {
-    apiFetch(`http://localhost:8080/book-details/book/${bookId}`, {
+    apiFetch(`${API_BASE_URL}/book-details/book/${bookId}`, {
       headers: { ...authHeaders() },
     })
       .then((data) => {
@@ -28,6 +33,19 @@ const BookDetailList = () => {
       .catch((error) => {
         console.error("Lỗi tải bản ghi sách", error);
         setLoading(false);
+      });
+  }, [bookId]);
+
+  // Lấy thông tin cuốn sách theo ID
+  useEffect(() => {
+    apiFetch(`${API_BASE_URL}/books/${bookId}`, {
+      headers: { ...authHeaders() },
+    })
+      .then((data) => {
+        setBook(data);
+      })
+      .catch((error) => {
+        console.error("Lỗi tải thông tin sách", error);
       });
   }, [bookId]);
 
@@ -49,6 +67,64 @@ const BookDetailList = () => {
           ← Quay lại danh sách sách
         </button>
       </div>
+
+            {/* Thông tin cuốn sách */}
+      {book && (
+        <div className="card mb-4 p-3">
+          <div className="d-flex align-items-center gap-3">
+
+            {/* Ảnh bìa */}
+            {book.ImagePath ? (
+              <img
+                src={`${API_BASE_URL}${book.ImagePath}`}
+                alt={`Ảnh bìa ${book.Name}`}
+                style={{
+                  width: "100px",
+                  height: "140px",
+                  objectFit: "cover",
+                  borderRadius: "8px",
+                }}
+              />
+            ) : (
+              <div
+                className="bg-light d-flex align-items-center justify-content-center"
+                style={{
+                  width: "100px",
+                  height: "140px",
+                  borderRadius: "8px",
+                  flexShrink: 0,
+                }}
+              >
+                📚
+              </div>
+            )}
+
+            {/* Thông tin sách */}
+            <div>
+              <h5 className="mb-2">
+                {toVietnamese(book.Name, true)}
+              </h5>
+
+              <p className="mb-1">
+                Mã sách: {book.Id}
+              </p>
+
+              <p className="mb-1">
+                Năm xuất bản: {book.YearOfPublication || "-"}
+              </p>
+
+              <p className="mb-1">
+                Tổng số lượng: {book.TotalQuantity ?? 0}
+              </p>
+
+              <p className="mb-1">
+                Số lượng còn lại: {book.AvailableQuantity ?? 0}
+              </p>
+            </div>
+
+          </div>
+        </div>
+      )}
 
       {/* Bảng danh sách */}
       <div className="table-card">

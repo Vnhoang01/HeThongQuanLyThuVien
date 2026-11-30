@@ -77,11 +77,11 @@ const LoanSlipList = () => {
               <thead>
                 <tr>
                   <th className="stt-cell">STT</th>
-                  <th>Mã</th>
+                  <th className="d-none">Mã</th>
                   <th>Sách</th>
                   <th>Khách hàng</th>
                   <th>Ngày mượn</th>
-                  <th>Ngày trảrát</th>
+                  <th>Ngày trả</th>
                   <th>Số lượng</th>
                   <th>Trạng thái</th>
                   <th>Thao tác</th>
@@ -91,7 +91,7 @@ const LoanSlipList = () => {
                 {loans.map((loan, index) => (
                   <tr key={loan.Id}>
                     <td className="stt-cell">{index + 1}</td>
-                    <td>
+                    <td className="d-none">
                       <span className="id-badge">{loan.Code}</span>
                     </td>
                     <td>{loan.bookook ? loan.Book.Name : "N/A"}</td>

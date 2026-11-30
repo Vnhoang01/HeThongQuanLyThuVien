@@ -96,7 +96,7 @@ const PublisherList = () => {
               <thead>
                 <tr>
                   <th className="stt-cell">STT</th>
-                  <th>Mã</th>
+                  <th className="d-none">Mã</th>
                   <th>Tên</th>
                   <th>Địa chỉ</th>
                   <th>Số điện thoại</th>
@@ -108,7 +108,7 @@ const PublisherList = () => {
                 {publishers.map((publisher, index) => (
                   <tr key={publisher.Id}>
                     <td className="stt-cell">{index + 1}</td>
-                    <td>
+                    <td className="d-none">
                       <span className="id-badge">{publisher.Id}</span>
                     </td>
                     <td className="cell-strong">

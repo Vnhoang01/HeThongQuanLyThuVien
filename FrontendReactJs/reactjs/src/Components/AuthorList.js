@@ -90,7 +90,7 @@ const AuthorList = () => {
               <thead>
                 <tr>
                   <th className="stt-cell">STT</th>
-                  <th>Mã</th>
+                  <th className="d-none">Mã</th>
                   <th>Tên</th>
                   <th>Thao tác</th>
                 </tr>
@@ -100,7 +100,7 @@ const AuthorList = () => {
                 {authors.map((author, index) => (
                   <tr key={author.Id}>
                     <td className="stt-cell">{index + 1}</td>
-                    <td>
+                    <td className="d-none">
                       <span className="id-badge">{author.Id}</span>
                     </td>
                     <td className="cell-strong">

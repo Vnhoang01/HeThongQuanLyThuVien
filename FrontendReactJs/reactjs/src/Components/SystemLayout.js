@@ -179,7 +179,7 @@ function SystemLayout() {
       </Offcanvas>
 
       {/* Nội dung bên phải: navbar + trang con */}
-      <div className="flex-grow-1 d-flex flex-column">
+      <div className="system-main-content flex-grow-1 d-flex flex-column">
         <Navbar bg="dark" variant="dark" className="system-navbar">
           {/* Nút ☰ ẩn/hiện cột menu, luôn dùng biểu tượng ☰ */}
           <Button

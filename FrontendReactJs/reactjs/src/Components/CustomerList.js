@@ -7,6 +7,7 @@ import {
   formatDate,
   formatGender,
   formatStatus,
+  getStatusBadgeClass,
 } from "../Utils/format";
 
 const CustomerList = () => {
@@ -97,7 +98,7 @@ const CustomerList = () => {
               <thead>
                 <tr>
                   <th className="stt-cell">STT</th>
-                  <th>Mã</th>
+                  <th className="d-none">Mã</th>
                   <th>Họ tên</th>
                   <th>Ngày sinh</th>
                   <th>Giới tính</th>
@@ -113,7 +114,7 @@ const CustomerList = () => {
                 {customers.map((customer, index) => (
                   <tr key={customer.Id}>
                     <td className="stt-cell">{index + 1}</td>
-                    <td>
+                    <td className="d-none">
                       <span className="id-badge">{customer.Id}</span>
                     </td>
                     <td className="cell-strong">
@@ -124,7 +125,15 @@ const CustomerList = () => {
                     <td>{customer.Email}</td>
                     <td>{customer.PhoneNumber}</td>
                     <td>{toVietnamese(customer.Address, true)}</td>
-                    <td>{formatStatus(customer.Status)}</td>
+                    <td>
+                      <span
+                        className={`badge rounded-pill px-3 py-2 ${getStatusBadgeClass(
+                          customer.Status,
+                        )}`}
+                      >
+                        {formatStatus(customer.Status)}
+                      </span>
+                    </td>
                     <td>
                       <div className="action-group">
                         <button

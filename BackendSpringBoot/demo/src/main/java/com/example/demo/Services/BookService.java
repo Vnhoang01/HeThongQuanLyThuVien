@@ -66,7 +66,7 @@ public class BookService {
     private static final long MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
     // Giới hạn số pixel để tránh ảnh có kích thước giải nén quá lớn
-    private static final long MAX_IMAGE_PIXELS = 40_000_000L;
+    private static final long MAX_IMAGE_PIXELS = 20_000_000L;
 
     // Giới hạn chiều rộng và chiều cao
     private static final int MAX_IMAGE_DIMENSION = 10000;
@@ -421,7 +421,7 @@ public class BookService {
 
         // Chỉ chấp nhận tên file UUID.jpg hoặc UUID.png
         if (!fileName.matches(
-                "[0-9a-fA-F-]{36}\\.(jpg|png)")) {
+                "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\.(jpg|png)")) {
             return;
         }
 

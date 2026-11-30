@@ -90,7 +90,7 @@ const AdminList = () => {
               <thead>
                 <tr>
                   <th className="stt-cell">STT</th>
-                  <th>Mã</th>
+                  <th className="d-none">Mã</th>
                   <th>Họ tên</th>
                   <th>Email</th>
                   <th>Số điện thoại</th>
@@ -103,7 +103,7 @@ const AdminList = () => {
                 {admins.map((admin, index) => (
                   <tr key={admin.Id}>
                     <td className="stt-cell">{index + 1}</td>
-                    <td>
+                    <td className="d-none">
                       <span className="id-badge">{admin.Id}</span>
                     </td>
                     <td className="cell-strong">
@@ -111,7 +111,19 @@ const AdminList = () => {
                     </td>
                     <td>{admin.Email}</td>
                     <td>{admin.PhoneNumber}</td>
-                    <td>{formatRole(admin.Role)}</td>
+                    <td>
+                      <span
+                        className={`badge rounded-pill px-3 py-2 ${
+                          admin.Role === "ADMIN"
+                            ? "bg-primary"
+                            : admin.Role === "LIBRARIAN"
+                              ? "bg-success"
+                              : "bg-secondary"
+                        }`}
+                      >
+                        {formatRole(admin.Role)}
+                      </span>
+                    </td>
                     <td>
                       <div className="action-group">
                         <button

@@ -94,7 +94,7 @@ const BookErrorList = () => {
               <thead>
                 <tr>
                   <th className="stt-cell">STT</th>
-                  <th>Mã</th>
+                  <th className="d-none">Mã</th>
                   <th>Tên lỗi</th>
                   <th>Tiền phạt</th>
                   <th>Thao tác</th>
@@ -105,7 +105,7 @@ const BookErrorList = () => {
                 {bookErrors.map((bookError, index) => (
                   <tr key={bookError.Id}>
                     <td className="stt-cell">{index + 1}</td>
-                    <td>
+                    <td className="d-none">
                       <span className="id-badge">{bookError.Id}</span>
                     </td>
                     <td className="cell-strong">

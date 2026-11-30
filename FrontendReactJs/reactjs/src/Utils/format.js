@@ -363,6 +363,29 @@ export const formatStatus = (value) => {
   return map[key] || toVietnamese(value, true);
 };
 
+// Màu hiển thị trạng thái khách hàng
+export const getStatusBadgeClass = (value) => {
+  const status = String(value ?? "").trim().toLowerCase();
+
+  if (["active", "enable", "enabled"].includes(status)) {
+    return "bg-success";
+  }
+
+  if (["inactive", "disable", "disabled"].includes(status)) {
+    return "bg-secondary";
+  }
+
+  if (status === "locked") {
+    return "bg-danger";
+  }
+
+  if (status === "deleted") {
+    return "bg-dark";
+  }
+
+  return "bg-warning text-dark";
+};
+
 //Vai trò
 export const formatRole = (value) => {
   const map = {

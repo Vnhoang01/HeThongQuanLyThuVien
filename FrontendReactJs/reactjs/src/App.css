@@ -312,7 +312,10 @@ footer .text-center {
   flex-direction: column;
   flex: 0 0 auto;
   width: 272px;
-  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
   overflow: hidden;
   background-color: #ffffff;
   border-right: 1px solid #e6eaf0;
@@ -659,7 +662,7 @@ footer .text-center {
   padding: 4px 10px;
   font-size: 13px;
 } /* =========================
-   CH�NH S�CH C?T MENU: NH�M S�CH
+  CỘT MENU: NHÓM SÁCH
    ========================= */
 
 .sidebar-group-children {
@@ -690,7 +693,8 @@ footer .text-center {
   transform: rotate(180deg);
 }
 
-/* Hi?n th? active b?ng xanh #007bff nh� y�u c?u */
+/* Hiển thị active màu xanh #007bff*/
+
 .sidebar-link.active,
 .sidebar-link.active.open {
   background-image: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
@@ -698,4 +702,31 @@ footer .text-center {
   color: #ffffff;
   font-weight: 600;
   box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+}
+
+/* =========================
+   KHẮC PHỤC TRÀN NGANG
+========================= */
+
+/* Cho phép vùng nội dung co lại theo chiều rộng màn hình */
+.system-main-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Không để bảng đẩy rộng toàn bộ trang */
+.table-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Cuộn ngang riêng cho vùng bảng */
+.table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Đảm bảo bảng giữ cấu trúc khi có nhiều cột */
+.table-responsive table {
+  min-width: max-content;
 }

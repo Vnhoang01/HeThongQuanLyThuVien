@@ -4,6 +4,8 @@ import { authHeaders } from "../Utils/auth";
 import { apiFetch } from "../Utils/api";
 import { toVietnamese, formatStatus } from "../Utils/format";
 
+const API_BASE_URL = "http://localhost:8080";
+
 const BookList = () => {
   // Gọi hàm điều hướng
   const navigate = useNavigate();
@@ -16,7 +18,7 @@ const BookList = () => {
 
   // Gọi API ngay khi component được chạy lần đầu
   useEffect(() => {
-    apiFetch("http://localhost:8080/books", { headers: { ...authHeaders() } })
+    apiFetch(`${API_BASE_URL}/books`, { headers: { ...authHeaders() } })
       .then((data) => {
         setBooks(data);
         setLoading(false);
@@ -33,7 +35,7 @@ const BookList = () => {
       return;
     }
 
-    apiFetch(`http://localhost:8080/books/${book.Id}`, {
+    apiFetch(`${API_BASE_URL}/books/${book.Id}`, {
       method: "DELETE",
       headers: { ...authHeaders() },
     })
@@ -88,7 +90,8 @@ const BookList = () => {
               <thead>
                 <tr>
                   <th className="stt-cell">STT</th>
-                  <th>Mã</th>
+                  <th className="d-none">Mã</th>
+                  <th>Ảnh bìa</th>
                   <th>Tên sách</th>
                   <th>Thể loại</th>
                   <th>Tác giả</th>
@@ -105,8 +108,26 @@ const BookList = () => {
                 {books.map((book, index) => (
                   <tr key={book.Id}>
                     <td className="stt-cell">{index + 1}</td>
-                    <td>
+                    <td className="d-none">
                       <span className="id-badge">{book.Id}</span>
+                    </td>
+                    {/* Ảnh bìa sách */}
+                    <td>
+                      {book.ImagePath ? (
+                        <img
+                          src={`${API_BASE_URL}${book.ImagePath}`}
+                          alt={`Ảnh bìa ${book.Name}`}
+                          loading="lazy"
+                          style={{
+                            width: "50px",
+                            height: "70px",
+                            objectFit: "cover",
+                            borderRadius: "5px",
+                          }}
+                        />
+                      ) : (
+                        <span className="text-muted">Chưa có ảnh</span>
+                      )}
                     </td>
                     <td className="cell-strong">
                       {toVietnamese(book.Name, true)}
